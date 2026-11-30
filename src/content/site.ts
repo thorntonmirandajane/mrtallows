@@ -21,9 +21,8 @@ export const nav = [
 /** Section links (#menu) only resolve on the homepage; from any other page they need the "/" prefix. */
 export const navHref = (href: string, home: boolean) => (home || !href.startsWith("#") ? href : `/${href}`);
 
-/** Header contact shortcuts. Placeholder values until the real details are confirmed. */
+/** Header contact shortcuts. No phone line yet: add a { id: "phone", href: "tel:+1..." } entry when there is one. */
 export const contact = [
-  { id: "phone", label: "Call Mr. Tallows", href: "tel:+10000000000" },
   { id: "location", label: "Find Mr. Tallows", href: "#visit" },
   { id: "email", label: "Email Mr. Tallows", href: "mailto:hello@therealmrtallows.com" },
 ];

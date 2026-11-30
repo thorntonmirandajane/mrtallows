@@ -18,7 +18,7 @@ const icons: Record<string, React.ReactNode> = {
   ),
 };
 
-/** Small hairline icon buttons for phone, location and email. */
+/** Small hairline icon buttons for location and email (and phone, once there is a number). */
 export default function ContactIcons({ className = "", size = "h-10 w-10" }: { className?: string; size?: string }) {
   return (
     <ul className={`flex items-center gap-1.5 ${className}`} aria-label="Contact">

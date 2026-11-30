@@ -8,7 +8,7 @@ import { people } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "The People",
-  description: "Meet the people behind Mr. Tallows: co-founder Shon Foster, co-owner Dr. Paul Saladino and co-founder Ceadda Conover.",
+  description: "Meet the people behind Mr. Tallows: co-founder Shon Foster, co-owner Dr. Paul Saladino, co-founder Ceadda Conover and co-CEO Lisa Reneau.",
 };
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -93,8 +93,48 @@ function PressAccordion({ p }: { p: (typeof people.team)[number] }) {
   );
 }
 
+type P = (typeof people.team)[number];
+
 const card =
   "mt-8 rounded-xl border border-walnut/15 bg-cream/45 px-[clamp(1.1rem,2.2vw,1.75rem)] py-[clamp(1.25rem,2.2vw,1.75rem)] shadow-[0_10px_30px_-18px_rgba(58,42,32,0.35)]";
+
+/** numbered dots joined by arrows (the homepage process row without its sketches), set in the beige card */
+function Journey({ j }: { j: NonNullable<P["journey"]> }) {
+  return (
+    <div className={card} data-reveal-group>
+      {/* heading centered between hairlines, like the section titles on the homepage menu */}
+      <div className="flex items-center gap-4" data-reveal>
+        <span className="h-px flex-1 bg-walnut/20" aria-hidden="true" />
+        <p className="eyebrow text-rust">{j.eyebrow}</p>
+        <span className="h-px flex-1 bg-walnut/20" aria-hidden="true" />
+      </div>
+      <ol className="mt-6 grid grid-cols-3 gap-x-[clamp(0.75rem,2.5vw,1.75rem)]">
+        {j.steps.map((s, i) => (
+          <li key={s.title} className="relative flex flex-col items-center text-center" data-reveal style={d(120 + i * 140)}>
+            <div className="relative flex w-full justify-center">
+              <span className="display flex h-9 w-9 items-center justify-center rounded-full bg-calke text-[1.05rem] font-[600] text-cream md:h-10 md:w-10 md:text-[1.15rem]" aria-hidden="true">
+                {i + 1}
+              </span>
+              {i < j.steps.length - 1 && (
+                <svg className="absolute right-[calc(clamp(0.75rem,2.5vw,1.75rem)/-2)] top-1/2 w-[clamp(2.5rem,8vw,4.5rem)] -translate-y-1/2 translate-x-1/2 text-walnut/60" viewBox="0 0 60 12" fill="none" aria-hidden="true">
+                  <path d="M1 6h56M51 1l6 5-6 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                </svg>
+              )}
+            </div>
+            <h3 className="eyebrow mt-4 text-rust max-md:text-[0.62rem] max-md:tracking-[0.2em]">{s.title}</h3>
+            <p className="mt-1.5 max-w-[12rem] text-[0.8rem] leading-[1.45] text-ink/90 md:text-[0.88rem]">{s.copy}</p>
+          </li>
+        ))}
+      </ol>
+      {/* closing line centered between rust rules, like the "1 in 3" stat on the homepage */}
+      <div className="mt-7 flex items-center gap-[clamp(0.75rem,2vw,1.25rem)]" data-reveal style={d(600)}>
+        <span className="hidden h-px flex-1 bg-rust/40 sm:block" aria-hidden="true" />
+        <p className="display mx-auto text-center sm:mx-0 sm:max-w-[80%] text-[clamp(1.3rem,5vw,1.55rem)] leading-[1.12] text-ink md:text-[clamp(1.35rem,1.9vw,1.7rem)]">{j.tagline}</p>
+        <span className="hidden h-px flex-1 bg-rust/40 sm:block" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
 
 export default function ThePeople() {
   return (
@@ -248,6 +288,8 @@ export default function ThePeople() {
 
 
 
+
+                    {p.journey && <Journey j={p.journey} />}
 
                     {p.press && (
                       <div className={card + " !py-[clamp(1rem,1.8vw,1.35rem)]"} data-reveal style={d(340)}>

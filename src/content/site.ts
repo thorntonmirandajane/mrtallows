@@ -379,6 +379,8 @@ type Person = {
   snapshots?: { src: string; alt: string }[];
   /** company logos shown in the card */
   brands?: { name: string; logo: string; width: number; height: number; href: string }[];
+  /** numbered steps joined by arrows in a card under the bio, like the homepage process row, with a closing line */
+  journey?: { eyebrow: string; steps: { title: string; copy: string }[]; tagline: string };
 };
 
 export const people = {
@@ -465,6 +467,29 @@ export const people = {
         { outlet: "E&E News", title: "Ranchers agreed to leave a national park. Then RFK Jr. got involved.", href: "https://www.eenews.net/articles/ranchers-agreed-to-leave-a-national-park-then-rfk-jr-got-involved/" },
         { outlet: "Point Reyes Light", title: "Will MAHA upend Point Reyes deal?", href: "https://www.ptreyeslight.com/news/will-maha-upend-point-reyes-deal/" },
       ],
+    },
+    {
+      id: "lisa",
+      name: "Lisa Reneau",
+      role: "Co-CEO & Co-Owner",
+      image: "/people/lisa.webp",
+      alt: "Portrait of Lisa Reneau coming soon",
+      note: ["the vision", "and the team"],
+      bio: [
+        "As Co-CEO and co-owner of Mr. Tallows, Lisa Reneau brings creative vision, entrepreneurial experience and strategic leadership, drawing on her professional background in ballet and film production. Her career reinforced her appreciation for quality nutrition and its role in health, well‑being and physical performance.",
+        "On her family’s ranch in Montana, Lisa raises livestock and grows her own produce. She also competes in National Reining Horse Association events. Her relationships with local farmers and ranchers have deepened her interest in regenerative agriculture, responsible land stewardship and the origins of our food.",
+        "A strong advocate for buying and eating locally, with a particular emphasis on American‑raised beef, Lisa believes in supporting independent farmers and ranchers, strengthening regional economies and fostering more direct relationships between producers and consumers.",
+        "Through Mr. Tallows, Lisa is focused on building a team that shares her vision of bringing ranch‑to‑table principles to American fast food, combining responsible sourcing, ingredient integrity, exceptional taste and everyday convenience.",
+      ],
+      journey: {
+        eyebrow: "Her focus",
+        steps: [
+          { title: "The Ranch", copy: "Independent American farmers and ranchers." },
+          { title: "The People", copy: "A team that shares the same vision." },
+          { title: "The Table", copy: "Real food, every day, made fast." },
+        ],
+        tagline: "A closer connection to our food",
+      },
     },
   ] as Person[],
 

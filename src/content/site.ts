@@ -49,7 +49,7 @@ export const features = [
   {
     icon: "/brand/icon-cow.webp",
     title: "Cooked in Beef Tallow",
-    copy: "100% grass fed, organic beef tallow: the traditional cooking fat, for exceptional flavor.",
+    copy: "100% grass fed beef tallow: the traditional cooking fat, for exceptional flavor.",
   },
   {
     icon: "/brand/icon-onion.webp",
@@ -110,7 +110,7 @@ export const hotspots = [
   {
     id: "materials",
     title: "Natural Materials",
-    copy: "Real wood, sealed concrete and organic finishes, with non toxic paint throughout. Bamboo trays in place of plastic, and no aerosol sprays.",
+    copy: "Real wood, sealed concrete and natural finishes, with non toxic paint throughout. Bamboo trays in place of plastic, and no aerosol sprays.",
     wide: { x: 21.5, y: 68 },
     tall: { x: 21.5, y: 68 },
   },
@@ -133,7 +133,7 @@ export const hotspots = [
 export const experience = {
   eyebrow: "The Experience",
   headline: ["A Space", "That Feels Good"],
-  copy: "From clean ingredients and organic finishes to warm, incandescent rich lighting, every detail at Mr. Tallows is intentional. We've created a space that feels as good as the food tastes.",
+  copy: "From clean ingredients and natural finishes to warm, incandescent rich lighting, every detail at Mr. Tallows is intentional. We've created a space that feels as good as the food tastes.",
   imageAlt: "The Mr. Tallows dining room: menu boards above an open kitchen and tiled counter, cone pendant lights, a long walnut table, leather banquettes and an arched window",
 };
 
@@ -179,12 +179,12 @@ export const menu = {
           image: "/images/menu/cheese.webp",
           alt: "Cheeseburger: a seared grass fed beef patty with melted cheddar on a toasted bun",
           price: "$15",
-          detail: "Our signature, with grass fed organic farmhouse white cheddar. Add house made fermented pickles and special sauce.",
+          detail: "Our signature, with grass fed farmhouse white cheddar. Add house made fermented pickles and special sauce.",
         },
         {
           id: "double",
           name: "The Double",
-          copy: "Two 100% grass fed, grass finished US beef patties and melted organic white cheddar, on a local sourdough bun.",
+          copy: "Two 100% grass fed, grass finished US beef patties and melted white cheddar, on a local sourdough bun.",
           image: "/images/menu/double.webp",
           alt: "Double cheeseburger: two seared beef patties with melted cheddar on a toasted bun",
           price: "$17",
@@ -193,7 +193,7 @@ export const menu = {
         {
           id: "carnivore",
           name: "Saladino Style",
-          copy: "No bun. 100% grass fed, grass finished US beef and melted organic white cheddar, cooked in tallow.",
+          copy: "No bun. 100% grass fed, grass finished US beef and melted white cheddar, cooked in tallow.",
           image: "/images/menu/carnivore.webp",
           alt: "Two seared beef patties with melted cheddar and no bun",
           price: "$14",
@@ -217,7 +217,7 @@ export const menu = {
         {
           id: "fries",
           name: "Kennebec Fries",
-          copy: "Golden, tallow cooked fries: organic hand cut potatoes, double fried in grass fed organic tallow, organic sea salt only.",
+          copy: "Golden, tallow cooked fries: organic hand cut potatoes, double fried in grass fed tallow and finished with sea salt only.",
           image: "/images/menu/fries.webp",
           alt: "Golden hand cut fries in a kraft Mr. Tallows fry carton",
           price: "$5.50",
@@ -310,7 +310,7 @@ export const process = {
   stat: "About a third of Americans eat fast food on any given day.",
   close: ["Convenience should never mean compromising on what we eat.", "Same cravings. Better ingredients. A whole new standard."],
   steps: [
-    { image: "step-ingredients", title: "Real Ingredients", copy: "100% grass fed, grass finished US beef, organic potatoes and tallow.", alt: "Illustration of a steak, potatoes and fresh herbs" },
+    { image: "step-ingredients", title: "Real Ingredients", copy: "100% grass fed, grass finished US beef, potatoes and tallow.", alt: "Illustration of a steak, potatoes and fresh herbs" },
     { image: "step-cook", title: "Prepare & Cook", copy: "Cooked simply, the right way.", alt: "Illustration of a patty searing in a cast iron skillet" },
     { image: "step-meal", title: "A Better Classic", copy: "Familiar favorites, made with carefully sourced ingredients.", alt: "Illustration of a cheeseburger" },
     { image: "step-to-go", title: "Packed To Go", copy: "Quality food, ready when you are.", alt: "Illustration of a wrapped burger beside a Mr. Tallows paper bag" },

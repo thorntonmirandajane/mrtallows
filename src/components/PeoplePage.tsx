@@ -151,6 +151,8 @@ function Journey({ j }: { j: NonNullable<P["journey"]> }) {
 export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Person; n?: number; inDialog?: boolean; idPrefix?: string }) {
   // alternate sides: every second profile puts the photo on the right
   const flip = n % 2 === 1;
+  // inside the popup (wider screens) everything is a notch smaller so a whole profile fits without scrolling
+  const box = inDialog ? card + " md:!mt-5 md:!py-4" : card;
   return (
     <article aria-labelledby={`${idPrefix}${p.id}-name`} className={inDialog ? "" : "border-b border-rust/40 py-[clamp(2.75rem,5vw,4rem)]"}>
       {!inDialog && (
@@ -158,7 +160,7 @@ export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Pers
           {String(n + 1).padStart(2, "0")} / {p.name}
         </p>
       )}
-      <div className={`mt-[5.5rem] grid items-start gap-8 md:mt-[clamp(5rem,7vw,6rem)] ${inDialog ? "" : "min-[1420px]:!mt-7"} ${flip ? "md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]" : "md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)]"} md:gap-[clamp(2rem,4vw,3.5rem)]`}>
+      <div className={`mt-[5.5rem] grid items-start gap-8 ${inDialog ? "md:mt-[4.25rem]" : "md:mt-[clamp(5rem,7vw,6rem)] min-[1420px]:!mt-7"} ${inDialog ? "md:grid-cols-[minmax(0,0.62fr)_minmax(0,1fr)]" : flip ? "md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]" : "md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)]"} md:gap-[clamp(2rem,4vw,3.5rem)]`}>
         <figure className={`relative ${flip ? "md:order-2" : ""}`} data-reveal>
           {/* handwritten note in the same hand, color and arrow as the signature burger callouts */}
           <svg viewBox="0 0 250 120" aria-hidden="true" className={`pointer-events-none absolute -left-[3%] -top-[clamp(4.25rem,8vw,5.5rem)] w-[clamp(10rem,17vw,12.5rem)] overflow-visible text-[#5a3420] ${inDialog ? "" : "min-[1420px]:hidden"}`}>
@@ -195,7 +197,7 @@ export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Pers
             </>
           ))}
           <div className="border border-walnut/50 p-[clamp(0.45rem,1vw,0.7rem)]">
-            <Image src={p.image} alt={p.alt} width={900} height={1250} sizes="(min-width: 768px) 30rem, 90vw" quality={88} className="block h-auto w-full" />
+            <Image src={p.image} alt={p.alt} width={900} height={1250} sizes="(min-width: 768px) 30rem, 90vw" quality={88} className={`block h-auto w-full ${inDialog ? "md:max-h-[min(52vh,30rem)] md:object-cover md:object-[50%_30%]" : ""}`} />
           </div>
           {/* snapshots pinned over the bottom of the portrait, like prints tucked into a frame */}
           {p.snapshots && (
@@ -214,10 +216,10 @@ export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Pers
           )}
           {/* quote set straight on the page under the portrait */}
           {p.quote && (
-            <figure className="relative mt-[clamp(1.5rem,2.6vw,2rem)] px-1" data-reveal style={d(260)}>
+            <figure className={`relative mt-[clamp(1.5rem,2.6vw,2rem)] px-1 ${inDialog ? "md:mt-4" : ""}`} data-reveal style={d(260)}>
               {/* big rust quote mark leading into the pull quote */}
-              <span aria-hidden="true" className="display block h-[0.5em] select-none text-[clamp(4.5rem,7vw,6rem)] font-[640] leading-[0.9] text-rust">&ldquo;</span>
-              <blockquote className="display relative [text-wrap:balance] text-[min(1.3rem,5.4vw)] font-[540] leading-[1.22] tracking-[-0.015em] text-ink md:text-[clamp(1.3rem,1.95vw,1.7rem)]">{p.quote.replace(/^[\u201c"]|[\u201d"]$/g, "")}</blockquote>
+              <span aria-hidden="true" className={`display block h-[0.5em] select-none text-[clamp(4.5rem,7vw,6rem)] font-[640] leading-[0.9] text-rust ${inDialog ? "md:text-[3.6rem]" : ""}`}>&ldquo;</span>
+              <blockquote className={`display relative [text-wrap:balance] text-[min(1.3rem,5.4vw)] font-[540] leading-[1.22] tracking-[-0.015em] text-ink ${inDialog ? "md:text-[clamp(1.05rem,1.4vw,1.3rem)]" : "md:text-[clamp(1.3rem,1.95vw,1.7rem)]"}`}>{p.quote.replace(/^[\u201c"]|[\u201d"]$/g, "")}</blockquote>
               <figcaption className="relative mt-4 flex items-center gap-3">
                 <span aria-hidden="true" className="h-px w-6 bg-rust/60" />
                 <span className="eyebrow text-rust">{p.name}</span>
@@ -232,13 +234,13 @@ export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Pers
         </figure>
 
         <div>
-          <h2 id={`${idPrefix}${p.id}-name`} className="display text-[clamp(2.4rem,4.6vw,3.8rem)] font-[640] leading-[0.98] tracking-[-0.025em] text-ink" data-reveal style={d(80)}>
+          <h2 id={`${idPrefix}${p.id}-name`} className={`display text-[clamp(2.4rem,4.6vw,3.8rem)] font-[640] leading-[0.98] tracking-[-0.025em] text-ink ${inDialog ? "md:text-[clamp(2rem,3vw,2.8rem)]" : ""}`} data-reveal style={d(80)}>
             {p.title ?? p.name}
           </h2>
           <p className="mt-4 inline-block -rotate-1 bg-blush px-4 py-1.5 text-[0.95rem] italic tracking-[0.02em] text-cream" data-reveal style={d(140)}>
             {p.role}
           </p>
-          <div className="mt-6 max-w-[40rem] space-y-4 text-[0.98rem] leading-[1.6] text-ink" data-reveal style={d(200)}>
+          <div className={`mt-6 max-w-[40rem] space-y-4 text-[0.98rem] leading-[1.6] text-ink ${inDialog ? "md:mt-4 md:space-y-3 md:text-[0.9rem] md:leading-[1.55]" : ""}`} data-reveal style={d(200)}>
             {p.bio.map((b) => (
               <p key={b}>
                 {b.split(/\*\*(.+?)\*\*/).map((t, j) => (j % 2 ? <strong key={j} className="font-semibold">{t}</strong> : t))}
@@ -253,7 +255,7 @@ export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Pers
 
           {/* an organization they lead or work with, with a button out to it */}
           {p.project && (
-            <div className={card} data-reveal style={d(300)}>
+            <div className={box} data-reveal style={d(300)}>
               <div className="flex flex-col items-start gap-5">
                 <div>
                   <p className="eyebrow text-rust">{p.project.eyebrow}</p>
@@ -277,7 +279,7 @@ export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Pers
           )}
 
           {p.stat && (
-            <div className={card}>
+            <div className={box}>
               <div className={`grid grid-cols-2 gap-x-4 gap-y-6 sm:items-end sm:gap-[clamp(1rem,2vw,1.75rem)] ${(p.facts?.length ?? 0) > 1 ? "sm:grid-cols-[1.4fr_1fr_1fr]" : "sm:grid-cols-[auto_auto] sm:justify-start sm:gap-x-[clamp(1.75rem,4vw,3rem)]"}`}>
                 <div data-reveal style={d(200)} className={`col-span-2 sm:col-span-1 ${p.statIcon ? "flex items-center gap-[clamp(0.9rem,2vw,1.4rem)]" : ""}`}>
                   {/* with a drawing: drawing on the left, number and label stacked beside it as one unit */}
@@ -314,7 +316,7 @@ export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Pers
 
 
           {p.recognition && (
-          <div className={card} aria-label="Recognition">
+          <div className={box} aria-label="Recognition">
             {/* timeline, oldest first: across on desktop, down the left on phones */}
             <ol className="relative grid gap-6 md:grid-cols-4 md:gap-[clamp(0.6rem,1.4vw,1.1rem)]">
               <span aria-hidden="true" className="rule-draw absolute bottom-2 left-[6px] top-2 w-px bg-walnut/40 md:bottom-auto md:left-0 md:right-0 md:top-[calc(1.35rem+0.95rem)] md:h-px md:w-auto" />

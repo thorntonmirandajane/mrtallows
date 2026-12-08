@@ -14,6 +14,20 @@ export default function ProfileDialog({ name, children }: { name: string; childr
     // play the profile's reveal animations now that it is on screen
     d.querySelectorAll("[data-reveal], [data-reveal-group], .rule-draw").forEach((el) => el.classList.add("is-in"));
     d.querySelector<HTMLElement>("[data-scroll]")?.scrollTo(0, 0);
+    fit();
+  };
+
+  // wider screens: if the profile is still a little taller than the screen, shrink it to fit so nothing needs scrolling
+  const fit = () => {
+    const scroller = ref.current?.querySelector<HTMLElement>("[data-scroll]");
+    const inner = scroller?.querySelector<HTMLElement>("[data-fit]");
+    if (!scroller || !inner) return;
+    inner.style.zoom = "";
+    if (window.innerWidth < 768) return;
+    for (let k = 0; k < 2 && scroller.scrollHeight > scroller.clientHeight + 1; k++) {
+      const z = (Number(inner.style.zoom) || 1) * (scroller.clientHeight / scroller.scrollHeight);
+      inner.style.zoom = String(Math.max(0.75, z * 0.99));
+    }
   };
 
   return (
@@ -51,7 +65,7 @@ export default function ProfileDialog({ name, children }: { name: string; childr
               </svg>
             </button>
           </div>
-          <div className="-mt-10">{children}</div>
+          <div data-fit className="-mt-10">{children}</div>
         </div>
       </dialog>
     </>

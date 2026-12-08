@@ -32,9 +32,9 @@ export default function Footer({ home = true }: { home?: boolean }) {
                 {location.street ? `${location.street} · ${location.cityState}` : `Opening soon in ${location.region}`}
               </p>
             </div>
-            <div className="flex flex-col gap-10 md:items-end">
+            <div className="flex flex-col gap-10 md:max-w-[30rem] md:items-end">
               <nav aria-label="Footer">
-                <ul className="grid grid-cols-2 gap-x-5 gap-y-3 sm:flex sm:flex-wrap sm:gap-x-8">
+                <ul className="grid grid-cols-2 gap-x-5 gap-y-3 sm:flex sm:flex-wrap sm:gap-x-8 md:justify-end">
                   {/* a menu item with sub pages (The People) shows its sub pages here instead */}
                   {nav.flatMap((n) => n.children ?? [n]).map((n) => (
                     <li key={n.href}>

@@ -573,3 +573,51 @@ export const ranchers: PeopleGroup = {
     },
   ],
 };
+
+/** The Giving Back page (/giving-back): The Virgil Two Eagle burger and the ranchers it supports. */
+export const givingBack = {
+  hero: {
+    eyebrow: "Giving Back",
+    headline: ["A burger with", "roots in the land"],
+    intro: "Supporting the Native ranchers bringing buffalo back to the land.",
+    image: "/giving-back/hero.webp",
+    imageMobile: "/giving-back/hero-mobile.webp",
+    imageAlt: "Buffalo grazing in golden prairie grass at sunset, fading into a pencil sketch of a buffalo, a fence and wild grasses",
+  },
+  burger: {
+    eyebrow: "The project",
+    note: "The Virgil Two Eagle",
+    headline: ["From your order", "to the ranch"],
+    item: "The Virgil Two Eagle",
+    price: "$20",
+    copy: [
+      "Our Giving Back project starts with one burger. The Virgil Two Eagle is a bison burger on a local sourdough bun, named for Lakota rancher Virgil Two Eagle, Sr.",
+      "Proceeds go toward supporting Native buffalo ranchers, like Virgil on the Pine Ridge Indian Reservation in South Dakota and Lucille Contreras of the Texas Tribal Buffalo Project, who are bringing buffalo back to their homelands.",
+    ],
+    stat: { value: "100+", label: "buffalo in the care of the ranchers we support, across South Dakota and Texas" },
+    cta: { label: "Learn about the project", href: "#the-ranchers" },
+    image: "/giving-back/burger.webp",
+    imageMobile: "/giving-back/burger-mobile.webp",
+    imageAlt: "A bison burger on a glossy bun beside hand cut fries on parchment and a walnut board",
+  },
+  people: {
+    eyebrow: "The ranchers",
+    headline: "Meet the people behind the buffalo",
+    intro: "Lakota and Lipan Apache ranchers caring for buffalo, the land and the next generation.",
+    // `id` matches a profile in `ranchers`: the card uses its portrait, and Read more opens the full profile
+    cards: [
+      {
+        id: "virgil",
+        org: "Two Eagle Buffalo Ranch",
+        blurb: "Lakota rancher caring for a 100% grass fed, grass finished herd on the Pine Ridge Indian Reservation.",
+        stats: [{ value: "70+", label: "buffalo in his care" }, { value: "3,000", label: "acres on Pine Ridge" }],
+      },
+      {
+        id: "lucille",
+        org: "Texas Tribal Buffalo Project",
+        blurb: "Lipan Apache rancher returning buffalo to her ancestral homeland in South Texas.",
+        stats: [{ value: "30+", label: "buffalo in her care" }, { value: "2", label: "ranches in Texas" }],
+      },
+    ],
+  },
+};

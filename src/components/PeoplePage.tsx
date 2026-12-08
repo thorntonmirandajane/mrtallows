@@ -146,6 +146,195 @@ function Journey({ j }: { j: NonNullable<P["journey"]> }) {
   );
 }
 
+/** One person's profile: photo with its handwritten note, name, role, bio and their card. In a dialog it drops the
+ * numbering and the wide-screen margin notes, which would sit outside the dialog. */
+export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Person; n?: number; inDialog?: boolean; idPrefix?: string }) {
+  // alternate sides: every second profile puts the photo on the right
+  const flip = n % 2 === 1;
+  return (
+    <article aria-labelledby={`${idPrefix}${p.id}-name`} className={inDialog ? "" : "border-b border-rust/40 py-[clamp(2.75rem,5vw,4rem)]"}>
+      {!inDialog && (
+        <p className="eyebrow text-rust" data-reveal>
+          {String(n + 1).padStart(2, "0")} / {p.name}
+        </p>
+      )}
+      <div className={`mt-[5.5rem] grid items-start gap-8 md:mt-[clamp(5rem,7vw,6rem)] ${inDialog ? "" : "min-[1420px]:!mt-7"} ${flip ? "md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]" : "md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)]"} md:gap-[clamp(2rem,4vw,3.5rem)]`}>
+        <figure className={`relative ${flip ? "md:order-2" : ""}`} data-reveal>
+          {/* handwritten note in the same hand, color and arrow as the signature burger callouts */}
+          <svg viewBox="0 0 250 120" aria-hidden="true" className={`pointer-events-none absolute -left-[3%] -top-[clamp(4.25rem,8vw,5.5rem)] w-[clamp(10rem,17vw,12.5rem)] overflow-visible text-[#5a3420] ${inDialog ? "" : "min-[1420px]:hidden"}`}>
+            <text className="hand note-fade" style={d(500)} fill="currentColor" fontSize="30" transform="rotate(-6 10 40)">
+              <tspan x="10" y="40">{p.note[0]}</tspan>
+              <tspan x="34" y="72">{p.note[1]}</tspan>
+            </text>
+            <path d="M150 62 Q205 55 212 112" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M201 101 L212 112 L220 99" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "1900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {!inDialog && (flip ? (
+            <>
+          {/* flipped: the note sits in the right margin, arrow pointing back at the photo */}
+          <svg viewBox="0 0 210 150" aria-hidden="true" className="pointer-events-none absolute left-[calc(100%-0.6rem)] top-[7%] hidden w-[10.5rem] overflow-visible text-[#5a3420] min-[1420px]:block">
+            <text className="hand note-fade" style={d(500)} fill="currentColor" fontSize="30" transform="rotate(5 30 40)">
+              <tspan x="30" y="40">{p.note[0]}</tspan>
+              <tspan x="54" y="72">{p.note[1]}</tspan>
+            </text>
+            <path d="M100 92 Q78 132 12 124" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M24 115 L12 124 L24 132" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "1900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+            </>
+          ) : (
+            <>
+          {/* wide screens: the note sits in the margin to the left of the photo, arrow pointing in */}
+          <svg viewBox="0 0 210 150" aria-hidden="true" className="pointer-events-none absolute right-[calc(100%-0.6rem)] top-[7%] hidden w-[10.5rem] overflow-visible text-[#5a3420] min-[1420px]:block">
+            <text className="hand note-fade" style={d(500)} fill="currentColor" fontSize="30" transform="rotate(-6 0 40)">
+              <tspan x="0" y="40">{p.note[0]}</tspan>
+              <tspan x="24" y="72">{p.note[1]}</tspan>
+            </text>
+            <path d="M120 92 Q140 132 200 124" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M188 115 L200 124 L188 132" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "1900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+            </>
+          ))}
+          <div className="border border-walnut/50 p-[clamp(0.45rem,1vw,0.7rem)]">
+            <Image src={p.image} alt={p.alt} width={900} height={1250} sizes="(min-width: 768px) 30rem, 90vw" quality={88} className="block h-auto w-full" />
+          </div>
+          {/* snapshots pinned over the bottom of the portrait, like prints tucked into a frame */}
+          {p.snapshots && (
+            <div className="relative -mt-[24%] flex items-start justify-between px-[1%]">
+              {p.snapshots.map((s, i) => (
+                <div
+                  key={s.src}
+                  data-reveal
+                  style={d(350 + i * 160)}
+                  className={`w-[48%] border border-walnut/50 bg-[#d8c5b0] p-[clamp(0.35rem,0.8vw,0.55rem)] shadow-[0_12px_28px_-14px_rgba(58,42,32,0.45)] ${i % 2 ? "mt-[9%] rotate-[3.5deg] md:-mr-[4%]" : "-rotate-[4deg] md:-ml-[5%]"}`}
+                >
+                  <Image src={s.src} alt={s.alt} width={640} height={520} sizes="(min-width: 768px) 15rem, 45vw" quality={85} className="block h-auto w-full" />
+                </div>
+              ))}
+            </div>
+          )}
+          {/* quote set straight on the page under the portrait */}
+          {p.quote && (
+            <figure className="relative mt-[clamp(1.5rem,2.6vw,2rem)] px-1" data-reveal style={d(260)}>
+              {/* big rust quote mark leading into the pull quote */}
+              <span aria-hidden="true" className="display block h-[0.5em] select-none text-[clamp(4.5rem,7vw,6rem)] font-[640] leading-[0.9] text-rust">&ldquo;</span>
+              <blockquote className="display relative [text-wrap:balance] text-[min(1.3rem,5.4vw)] font-[540] leading-[1.22] tracking-[-0.015em] text-ink md:text-[clamp(1.3rem,1.95vw,1.7rem)]">{p.quote.replace(/^[\u201c"]|[\u201d"]$/g, "")}</blockquote>
+              <figcaption className="relative mt-4 flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-6 bg-rust/60" />
+                <span className="eyebrow text-rust">{p.name}</span>
+                {p.links?.flatMap((g) => g.items).map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on ${l.label}`} title={l.handle ?? l.label} className={pill + " !h-8 w-8 !border-blush !bg-blush !text-cream hover:!border-forest hover:!bg-forest [&>svg]:h-4 [&>svg]:w-4"}>
+                    {socialIcons[l.label]}
+                  </a>
+                ))}
+              </figcaption>
+            </figure>
+          )}
+        </figure>
+
+        <div>
+          <h2 id={`${idPrefix}${p.id}-name`} className="display text-[clamp(2.4rem,4.6vw,3.8rem)] font-[640] leading-[0.98] tracking-[-0.025em] text-ink" data-reveal style={d(80)}>
+            {p.title ?? p.name}
+          </h2>
+          <p className="mt-4 inline-block -rotate-1 bg-blush px-4 py-1.5 text-[0.95rem] italic tracking-[0.02em] text-cream" data-reveal style={d(140)}>
+            {p.role}
+          </p>
+          <div className="mt-6 max-w-[40rem] space-y-4 text-[0.98rem] leading-[1.6] text-ink" data-reveal style={d(200)}>
+            {p.bio.map((b) => (
+              <p key={b}>
+                {b.split(/\*\*(.+?)\*\*/).map((t, j) => (j % 2 ? <strong key={j} className="font-semibold">{t}</strong> : t))}
+              </p>
+            ))}
+          </div>
+
+
+
+
+          {p.journey && <Journey j={p.journey} />}
+
+          {/* an organization they lead or work with, with a button out to it */}
+          {p.project && (
+            <div className={card} data-reveal style={d(300)}>
+              <div className="flex flex-col items-start gap-5">
+                <div>
+                  <p className="eyebrow text-rust">{p.project.eyebrow}</p>
+                  <p className="display mt-2 text-[clamp(1.55rem,2.5vw,1.95rem)] font-[600] leading-[1.08] text-ink">{p.project.name}</p>
+                  <p className="mt-2.5 text-[0.9rem] leading-[1.55] text-muted">{p.project.copy}</p>
+                </div>
+                <a href={p.project.href} target="_blank" rel="noopener noreferrer" className="group inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-blush px-5 text-[0.8rem] font-medium text-cream transition-colors duration-500 hover:bg-[#8a6262]">
+                  {p.project.cta}
+                  <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 11 11 5M6 5h5v5" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          )}
+
+          {p.press && (
+            <div className={card + " !py-[clamp(1rem,1.8vw,1.35rem)]"} data-reveal style={d(340)}>
+              <PressAccordion p={p} />
+            </div>
+          )}
+
+          {p.stat && (
+            <div className={card}>
+              <div className={`grid grid-cols-2 gap-x-4 gap-y-6 sm:items-end sm:gap-[clamp(1rem,2vw,1.75rem)] ${(p.facts?.length ?? 0) > 1 ? "sm:grid-cols-[1.4fr_1fr_1fr]" : "sm:grid-cols-[auto_auto] sm:justify-start sm:gap-x-[clamp(1.75rem,4vw,3rem)]"}`}>
+                <div data-reveal style={d(200)} className={`col-span-2 sm:col-span-1 ${p.statIcon ? "flex items-center gap-[clamp(0.9rem,2vw,1.4rem)]" : ""}`}>
+                  {/* with a drawing: drawing on the left, number and label stacked beside it as one unit */}
+                  {p.statIcon && statIcons[p.statIcon]}
+                  <div>
+                    <p className="display text-[clamp(3.6rem,6.5vw,5.25rem)] font-[430] leading-[0.85] tracking-[-0.02em] text-rust">{p.stat.value}</p>
+                    <p className="mt-2 max-w-[15rem] text-[0.92rem] leading-[1.4] text-ink">{p.stat.label}</p>
+                  </div>
+                </div>
+                {p.facts?.map((f, i) => (
+                  <div key={f.label} data-reveal style={d(320 + i * 120)} className="border-l border-walnut/25 pl-[clamp(0.9rem,1.6vw,1.25rem)]">
+                    <p className={`display font-[430] leading-none text-rust ${f.value.length > 4 ? "text-[clamp(1.3rem,2vw,1.6rem)]" : "text-[clamp(1.9rem,3vw,2.4rem)]"}`}>{f.value}</p>
+                    <p className="mt-2 text-[0.75rem] leading-[1.35] text-muted">{f.label}</p>
+                  </div>
+                ))}
+              </div>
+              <LinkGroups p={p} />
+              {p.brands && (
+                <div className="mt-6 border-t border-walnut/20 pt-5" data-reveal style={d(560)}>
+                  <p className="eyebrow text-rust">Companies he built</p>
+                  <ul className="mt-4 flex flex-wrap items-center gap-x-[clamp(1.75rem,4vw,3rem)] gap-y-4">
+                    {p.brands.map((b) => (
+                      <li key={b.name}>
+                        <a href={b.href} target="_blank" rel="noopener noreferrer" className="block opacity-80 transition-opacity hover:opacity-100">
+                          <Image src={b.logo} alt={b.name} width={b.width} height={b.height} className={`w-auto ${b.height / b.width > 0.3 ? "h-[3rem]" : "h-[2rem]"}`} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+
+
+          {p.recognition && (
+          <div className={card} aria-label="Recognition">
+            {/* timeline, oldest first: across on desktop, down the left on phones */}
+            <ol className="relative grid gap-6 md:grid-cols-4 md:gap-[clamp(0.6rem,1.4vw,1.1rem)]">
+              <span aria-hidden="true" className="rule-draw absolute bottom-2 left-[6px] top-2 w-px bg-walnut/40 md:bottom-auto md:left-0 md:right-0 md:top-[calc(1.35rem+0.95rem)] md:h-px md:w-auto" />
+              {[...p.recognition].reverse().map((r, i) => (
+                <li key={r.year} data-reveal style={d(200 + i * 150)} className="relative pl-8 md:pl-0">
+                  <p className="display text-[1.35rem] font-[430] leading-none text-rust">{r.year}</p>
+                  <span aria-hidden="true" className="absolute left-0 top-[0.3rem] h-[13px] w-[13px] rounded-full border-2 border-[#d9c9b4] bg-rust shadow-[0_0_0_1px_rgba(154,90,50,0.5)] md:static md:mt-[0.5rem] md:block" />
+                  <p className="display mt-1.5 text-[1.05rem] font-[640] leading-[1.12] text-ink md:mt-3 md:text-[clamp(0.92rem,1.2vw,1.05rem)]">{r.title}</p>
+                  <p className="mt-1 text-[0.8rem] leading-[1.35] text-muted">{r.from}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 /** The shared layout for The People sub pages: hero, a switch between the pages, then one numbered profile per person. */
 export default function PeoplePage({ group, current }: { group: PeopleGroup; current: string }) {
   return (
@@ -218,190 +407,9 @@ export default function PeoplePage({ group, current }: { group: PeopleGroup; cur
           {/* subtle limewash texture lifted from the homepage hero wall */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[url(/people/limewash.webp)] bg-[length:1100px_auto] bg-repeat opacity-100 mix-blend-overlay" />
           <div className="relative mx-auto max-w-[76rem] px-[var(--gutter)]">
-            {group.team.map((p, n) => {
-              // alternate sides: every second profile puts the photo on the right
-              const flip = n % 2 === 1;
-              return (
-              <article key={p.id} aria-labelledby={`${p.id}-name`} className="border-b border-rust/40 py-[clamp(2.75rem,5vw,4rem)]">
-                <p className="eyebrow text-rust" data-reveal>
-                  {String(n + 1).padStart(2, "0")} / {p.name}
-                </p>
-                <div className={`mt-[5.5rem] grid items-start gap-8 md:mt-[clamp(5rem,7vw,6rem)] min-[1420px]:!mt-7 ${flip ? "md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]" : "md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)]"} md:gap-[clamp(2rem,4vw,3.5rem)]`}>
-                  <figure className={`relative ${flip ? "md:order-2" : ""}`} data-reveal>
-                    {/* handwritten note in the same hand, color and arrow as the signature burger callouts */}
-                    <svg viewBox="0 0 250 120" aria-hidden="true" className="pointer-events-none absolute -left-[3%] -top-[clamp(4.25rem,8vw,5.5rem)] w-[clamp(10rem,17vw,12.5rem)] overflow-visible text-[#5a3420] min-[1420px]:hidden">
-                      <text className="hand note-fade" style={d(500)} fill="currentColor" fontSize="30" transform="rotate(-6 10 40)">
-                        <tspan x="10" y="40">{p.note[0]}</tspan>
-                        <tspan x="34" y="72">{p.note[1]}</tspan>
-                      </text>
-                      <path d="M150 62 Q205 55 212 112" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                      <path d="M201 101 L212 112 L220 99" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "1900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {flip ? (
-                      <>
-                    {/* flipped: the note sits in the right margin, arrow pointing back at the photo */}
-                    <svg viewBox="0 0 210 150" aria-hidden="true" className="pointer-events-none absolute left-[calc(100%-0.6rem)] top-[7%] hidden w-[10.5rem] overflow-visible text-[#5a3420] min-[1420px]:block">
-                      <text className="hand note-fade" style={d(500)} fill="currentColor" fontSize="30" transform="rotate(5 30 40)">
-                        <tspan x="30" y="40">{p.note[0]}</tspan>
-                        <tspan x="54" y="72">{p.note[1]}</tspan>
-                      </text>
-                      <path d="M100 92 Q78 132 12 124" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                      <path d="M24 115 L12 124 L24 132" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "1900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                      </>
-                    ) : (
-                      <>
-                    {/* wide screens: the note sits in the margin to the left of the photo, arrow pointing in */}
-                    <svg viewBox="0 0 210 150" aria-hidden="true" className="pointer-events-none absolute right-[calc(100%-0.6rem)] top-[7%] hidden w-[10.5rem] overflow-visible text-[#5a3420] min-[1420px]:block">
-                      <text className="hand note-fade" style={d(500)} fill="currentColor" fontSize="30" transform="rotate(-6 0 40)">
-                        <tspan x="0" y="40">{p.note[0]}</tspan>
-                        <tspan x="24" y="72">{p.note[1]}</tspan>
-                      </text>
-                      <path d="M120 92 Q140 132 200 124" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                      <path d="M188 115 L200 124 L188 132" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": "1900ms" } as React.CSSProperties} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                      </>
-                    )}
-                    <div className="border border-walnut/50 p-[clamp(0.45rem,1vw,0.7rem)]">
-                      <Image src={p.image} alt={p.alt} width={900} height={1250} sizes="(min-width: 768px) 30rem, 90vw" quality={88} className="block h-auto w-full" />
-                    </div>
-                    {/* snapshots pinned over the bottom of the portrait, like prints tucked into a frame */}
-                    {p.snapshots && (
-                      <div className="relative -mt-[24%] flex items-start justify-between px-[1%]">
-                        {p.snapshots.map((s, i) => (
-                          <div
-                            key={s.src}
-                            data-reveal
-                            style={d(350 + i * 160)}
-                            className={`w-[48%] border border-walnut/50 bg-[#d8c5b0] p-[clamp(0.35rem,0.8vw,0.55rem)] shadow-[0_12px_28px_-14px_rgba(58,42,32,0.45)] ${i % 2 ? "mt-[9%] rotate-[3.5deg] md:-mr-[4%]" : "-rotate-[4deg] md:-ml-[5%]"}`}
-                          >
-                            <Image src={s.src} alt={s.alt} width={640} height={520} sizes="(min-width: 768px) 15rem, 45vw" quality={85} className="block h-auto w-full" />
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                    {/* quote set straight on the page under the portrait */}
-                    {p.quote && (
-                      <figure className="relative mt-[clamp(1.5rem,2.6vw,2rem)] px-1" data-reveal style={d(260)}>
-                        {/* big rust quote mark leading into the pull quote */}
-                        <span aria-hidden="true" className="display block h-[0.5em] select-none text-[clamp(4.5rem,7vw,6rem)] font-[640] leading-[0.9] text-rust">&ldquo;</span>
-                        <blockquote className="display relative [text-wrap:balance] text-[min(1.3rem,5.4vw)] font-[540] leading-[1.22] tracking-[-0.015em] text-ink md:text-[clamp(1.3rem,1.95vw,1.7rem)]">{p.quote.replace(/^[\u201c"]|[\u201d"]$/g, "")}</blockquote>
-                        <figcaption className="relative mt-4 flex items-center gap-3">
-                          <span aria-hidden="true" className="h-px w-6 bg-rust/60" />
-                          <span className="eyebrow text-rust">{p.name}</span>
-                          {p.links?.flatMap((g) => g.items).map((l) => (
-                            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on ${l.label}`} title={l.handle ?? l.label} className={pill + " !h-8 w-8 !border-blush !bg-blush !text-cream hover:!border-forest hover:!bg-forest [&>svg]:h-4 [&>svg]:w-4"}>
-                              {socialIcons[l.label]}
-                            </a>
-                          ))}
-                        </figcaption>
-                      </figure>
-                    )}
-                  </figure>
-
-                  <div>
-                    <h2 id={`${p.id}-name`} className="display text-[clamp(2.4rem,4.6vw,3.8rem)] font-[640] leading-[0.98] tracking-[-0.025em] text-ink" data-reveal style={d(80)}>
-                      {p.title ?? p.name}
-                    </h2>
-                    <p className="mt-4 inline-block -rotate-1 bg-blush px-4 py-1.5 text-[0.95rem] italic tracking-[0.02em] text-cream" data-reveal style={d(140)}>
-                      {p.role}
-                    </p>
-                    <div className="mt-6 max-w-[40rem] space-y-4 text-[0.98rem] leading-[1.6] text-ink" data-reveal style={d(200)}>
-                      {p.bio.map((b) => (
-                        <p key={b}>
-                          {b.split(/\*\*(.+?)\*\*/).map((t, j) => (j % 2 ? <strong key={j} className="font-semibold">{t}</strong> : t))}
-                        </p>
-                      ))}
-                    </div>
-
-
-
-
-                    {p.journey && <Journey j={p.journey} />}
-
-                    {/* an organization they lead or work with, with a button out to it */}
-                    {p.project && (
-                      <div className={card} data-reveal style={d(300)}>
-                        <div className="flex flex-col items-start gap-5">
-                          <div>
-                            <p className="eyebrow text-rust">{p.project.eyebrow}</p>
-                            <p className="display mt-2 text-[clamp(1.55rem,2.5vw,1.95rem)] font-[600] leading-[1.08] text-ink">{p.project.name}</p>
-                            <p className="mt-2.5 text-[0.9rem] leading-[1.55] text-muted">{p.project.copy}</p>
-                          </div>
-                          <a href={p.project.href} target="_blank" rel="noopener noreferrer" className="group inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-blush px-5 text-[0.8rem] font-medium text-cream transition-colors duration-500 hover:bg-[#8a6262]">
-                            {p.project.cta}
-                            <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M5 11 11 5M6 5h5v5" />
-                            </svg>
-                          </a>
-                        </div>
-                      </div>
-                    )}
-
-                    {p.press && (
-                      <div className={card + " !py-[clamp(1rem,1.8vw,1.35rem)]"} data-reveal style={d(340)}>
-                        <PressAccordion p={p} />
-                      </div>
-                    )}
-
-                    {p.stat && (
-                      <div className={card}>
-                        <div className={`grid grid-cols-2 gap-x-4 gap-y-6 sm:items-end sm:gap-[clamp(1rem,2vw,1.75rem)] ${(p.facts?.length ?? 0) > 1 ? "sm:grid-cols-[1.4fr_1fr_1fr]" : "sm:grid-cols-[auto_auto] sm:justify-start sm:gap-x-[clamp(1.75rem,4vw,3rem)]"}`}>
-                          <div data-reveal style={d(200)} className={`col-span-2 sm:col-span-1 ${p.statIcon ? "flex items-center gap-[clamp(0.9rem,2vw,1.4rem)]" : ""}`}>
-                            {/* with a drawing: drawing on the left, number and label stacked beside it as one unit */}
-                            {p.statIcon && statIcons[p.statIcon]}
-                            <div>
-                              <p className="display text-[clamp(3.6rem,6.5vw,5.25rem)] font-[430] leading-[0.85] tracking-[-0.02em] text-rust">{p.stat.value}</p>
-                              <p className="mt-2 max-w-[15rem] text-[0.92rem] leading-[1.4] text-ink">{p.stat.label}</p>
-                            </div>
-                          </div>
-                          {p.facts?.map((f, i) => (
-                            <div key={f.label} data-reveal style={d(320 + i * 120)} className="border-l border-walnut/25 pl-[clamp(0.9rem,1.6vw,1.25rem)]">
-                              <p className={`display font-[430] leading-none text-rust ${f.value.length > 4 ? "text-[clamp(1.3rem,2vw,1.6rem)]" : "text-[clamp(1.9rem,3vw,2.4rem)]"}`}>{f.value}</p>
-                              <p className="mt-2 text-[0.75rem] leading-[1.35] text-muted">{f.label}</p>
-                            </div>
-                          ))}
-                        </div>
-                        <LinkGroups p={p} />
-                        {p.brands && (
-                          <div className="mt-6 border-t border-walnut/20 pt-5" data-reveal style={d(560)}>
-                            <p className="eyebrow text-rust">Companies he built</p>
-                            <ul className="mt-4 flex flex-wrap items-center gap-x-[clamp(1.75rem,4vw,3rem)] gap-y-4">
-                              {p.brands.map((b) => (
-                                <li key={b.name}>
-                                  <a href={b.href} target="_blank" rel="noopener noreferrer" className="block opacity-80 transition-opacity hover:opacity-100">
-                                    <Image src={b.logo} alt={b.name} width={b.width} height={b.height} className={`w-auto ${b.height / b.width > 0.3 ? "h-[3rem]" : "h-[2rem]"}`} />
-                                  </a>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-
-                    {p.recognition && (
-                    <div className={card} aria-label="Recognition">
-                      {/* timeline, oldest first: across on desktop, down the left on phones */}
-                      <ol className="relative grid gap-6 md:grid-cols-4 md:gap-[clamp(0.6rem,1.4vw,1.1rem)]">
-                        <span aria-hidden="true" className="rule-draw absolute bottom-2 left-[6px] top-2 w-px bg-walnut/40 md:bottom-auto md:left-0 md:right-0 md:top-[calc(1.35rem+0.95rem)] md:h-px md:w-auto" />
-                        {[...p.recognition].reverse().map((r, i) => (
-                          <li key={r.year} data-reveal style={d(200 + i * 150)} className="relative pl-8 md:pl-0">
-                            <p className="display text-[1.35rem] font-[430] leading-none text-rust">{r.year}</p>
-                            <span aria-hidden="true" className="absolute left-0 top-[0.3rem] h-[13px] w-[13px] rounded-full border-2 border-[#d9c9b4] bg-rust shadow-[0_0_0_1px_rgba(154,90,50,0.5)] md:static md:mt-[0.5rem] md:block" />
-                            <p className="display mt-1.5 text-[1.05rem] font-[640] leading-[1.12] text-ink md:mt-3 md:text-[clamp(0.92rem,1.2vw,1.05rem)]">{r.title}</p>
-                            <p className="mt-1 text-[0.8rem] leading-[1.35] text-muted">{r.from}</p>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                    )}
-                  </div>
-                </div>
-              </article>
-              );
-            })}
+            {group.team.map((p, n) => (
+              <Profile key={p.id} p={p} n={n} />
+            ))}
           </div>
           <div className="h-[clamp(2rem,4vw,3rem)]" />
         </section>

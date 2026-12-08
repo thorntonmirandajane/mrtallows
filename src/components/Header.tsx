@@ -12,6 +12,8 @@ export default function Header({ home = true }: { home?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  // which phone menu item has its sub pages expanded
+  const [subOpen, setSubOpen] = useState<string | null>(null);
   const lastY = useRef(0);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const path = usePathname();
@@ -52,6 +54,7 @@ export default function Header({ home = true }: { home?: boolean }) {
   }, []);
 
   useEffect(() => {
+    if (!open) setSubOpen(null);
     document.documentElement.style.overflow = open ? "hidden" : "";
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -88,7 +91,7 @@ export default function Header({ home = true }: { home?: boolean }) {
         </a>
 
         <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
-          <ul className="flex items-center gap-[clamp(1.5rem,2.6vw,2.25rem)]">
+          <ul className="flex w-max items-center gap-[clamp(1.1rem,2.2vw,2.25rem)]">
             {nav.map((item) => (
               <li key={item.href} className={item.children ? "group/sub relative" : undefined}>
                 <a
@@ -160,28 +163,53 @@ export default function Header({ home = true }: { home?: boolean }) {
           <ul className="space-y-2">
             {nav.map((item, i) => (
               <li key={item.href} className="overflow-hidden">
-                <a
-                  href={navHref(item.href, home)}
-                  onClick={() => setOpen(false)}
-                  className="display block py-1.5 text-[2.1rem] text-ink transition-transform duration-[900ms] ease-[var(--ease-luxe)]"
-                  style={{ transform: open ? "none" : "translateY(110%)", transitionDelay: open ? `${120 + i * 70}ms` : "0ms" }}
-                >
-                  {item.label}
-                </a>
-                {/* sub pages listed under their parent */}
-                {item.children && (
-                  <ul
-                    className="flex flex-wrap gap-x-6 gap-y-1 pb-2 pl-0.5 transition-[transform,opacity] duration-[900ms] ease-[var(--ease-luxe)]"
-                    style={{ transform: open ? "none" : "translateY(60%)", opacity: open ? 1 : 0, transitionDelay: open ? `${160 + i * 70}ms` : "0ms" }}
+                {item.children ? (
+                  <>
+                    {/* a parent with sub pages expands in place instead of linking */}
+                    <button
+                      type="button"
+                      onClick={() => setSubOpen((v) => (v === item.href ? null : item.href))}
+                      aria-expanded={subOpen === item.href}
+                      aria-controls={`sub-${item.label.replace(/\s+/g, "-").toLowerCase()}`}
+                      className="display flex w-full items-center gap-3 py-1.5 text-left text-[2.1rem] text-ink transition-transform duration-[900ms] ease-[var(--ease-luxe)]"
+                      style={{ transform: open ? "none" : "translateY(110%)", transitionDelay: open ? `${120 + i * 70}ms` : "0ms" }}
+                    >
+                      {item.label}
+                      <svg viewBox="0 0 12 8" aria-hidden="true" className={`mt-1 h-[0.55rem] w-[0.85rem] text-walnut transition-transform duration-500 ${subOpen === item.href ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M1 1.5l5 5 5-5" />
+                      </svg>
+                    </button>
+                    <div
+                      id={`sub-${item.label.replace(/\s+/g, "-").toLowerCase()}`}
+                      className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-luxe)] ${subOpen === item.href ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                      {...(subOpen !== item.href && { inert: true })}
+                    >
+                      <ul className="overflow-hidden">
+                        <li className="mb-2 mt-1 space-y-1 border-l border-walnut/25 pl-4">
+                          {item.children.map((c) => (
+                            <a
+                              key={c.href}
+                              href={c.href}
+                              onClick={() => setOpen(false)}
+                              aria-current={!home && c.href === path ? "page" : undefined}
+                              className={`display block py-1 text-[1.35rem] ${!home && c.href === path ? "text-forest" : "text-walnut"}`}
+                            >
+                              {c.label}
+                            </a>
+                          ))}
+                        </li>
+                      </ul>
+                    </div>
+                  </>
+                ) : (
+                  <a
+                    href={navHref(item.href, home)}
+                    onClick={() => setOpen(false)}
+                    className="display block py-1.5 text-[2.1rem] text-ink transition-transform duration-[900ms] ease-[var(--ease-luxe)]"
+                    style={{ transform: open ? "none" : "translateY(110%)", transitionDelay: open ? `${120 + i * 70}ms` : "0ms" }}
                   >
-                    {item.children.map((c) => (
-                      <li key={c.href}>
-                        <a href={c.href} onClick={() => setOpen(false)} aria-current={!home && c.href === path ? "page" : undefined} className={`eyebrow block py-1 text-[0.68rem] ${!home && c.href === path ? "text-forest" : "text-walnut"}`}>
-                          {c.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                    {item.label}
+                  </a>
                 )}
               </li>
             ))}

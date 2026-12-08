@@ -62,14 +62,14 @@ export default function GivingBack() {
               <p className="eyebrow text-rust" data-reveal>
                 {hero.eyebrow}
               </p>
-              <h1 id="gb-title" className="display mt-3 text-[clamp(1.9rem,8.4vw,2.5rem)] font-[640] leading-[1] tracking-[-0.025em] text-ink md:mt-4 md:whitespace-nowrap md:text-[clamp(2.8rem,5.2vw,5.4rem)]" data-reveal-group>
+              <h1 id="gb-title" className="display mt-4 text-[clamp(2.3rem,4.4vw,4.4rem)] font-[640] leading-[1] tracking-[-0.025em] text-ink md:whitespace-nowrap" data-reveal-group>
                 {hero.headline.map((l, i) => (
                   <span key={l} className="line-mask">
                     <span style={d(i * 130)}>{l}</span>
                   </span>
                 ))}
               </h1>
-              <p className="mt-3 max-w-[15.5rem] [text-wrap:balance] text-[0.98rem] leading-[1.45] text-ink md:mt-5 md:max-w-[24rem] md:text-[1.15rem] md:leading-[1.5]" data-reveal style={d(250)}>
+              <p className="mt-4 max-w-[16rem] [text-wrap:balance] text-[1rem] leading-[1.55] text-ink md:mt-5 md:max-w-[26rem] md:text-[1.15rem]" data-reveal style={d(250)}>
                 {hero.intro}
               </p>
             </div>
@@ -79,13 +79,13 @@ export default function GivingBack() {
         {/* the burger: photo with a handwritten note, then where the proceeds go */}
         <section id="bison-burger" aria-labelledby="gb-burger-title" className="surface-limewash relative overflow-clip">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[url(/people/limewash.webp)] bg-[length:1100px_auto] bg-repeat mix-blend-overlay" />
-          <div className="relative md:flex md:min-h-[clamp(30rem,40vw,60rem)] md:items-center">
+          <div className="relative md:flex md:min-h-[clamp(27rem,36vw,54rem)] md:items-center">
           {/* wider screens: the photo fills the left of the section from the page edge, feathered into the wall */}
-          <figure className="absolute inset-y-0 left-0 hidden w-[64%] max-w-[86rem] md:block" data-reveal>
+          <figure className="absolute inset-y-0 left-[-6%] hidden w-[64%] max-w-[86rem] md:block" data-reveal>
             <div className="absolute inset-0 [mask-composite:intersect] [mask-image:linear-gradient(to_right,#000_64%,transparent_97%),linear-gradient(to_bottom,transparent,#000_12%,#000_80%,transparent)]">
               <Image src={burger.image} alt={burger.imageAlt} fill sizes="64vw" quality={88} className="object-cover object-[65%_55%]" />
             </div>
-            <BurgerNote text={burger.note} className="left-[max(var(--gutter),5vw)] top-[7%] w-[clamp(12rem,18vw,15rem)]" />
+            <BurgerNote text={burger.note} className="left-[calc(max(var(--gutter),5vw)+6vw)] top-[7%] w-[clamp(12rem,18vw,15rem)]" />
           </figure>
           <div className="relative flex w-full flex-col gap-6 px-[var(--gutter)] md:flex-row md:justify-end md:px-[max(var(--gutter),5vw)] md:py-[clamp(3rem,6vw,5rem)]">
             {/* phones: tall photo, full bleed, fading into the wall above and below */}
@@ -96,29 +96,29 @@ export default function GivingBack() {
               </div>
             </figure>
             {/* copy in the right column, left aligned */}
-            <div className="pb-2 md:w-[41%] md:max-w-[42rem]">
+            <div className="pb-2 md:w-[39%] md:max-w-[38rem]">
               <p className="eyebrow text-rust" data-reveal>
                 {burger.eyebrow}
               </p>
-              <h2 id="gb-burger-title" className="display mt-3 text-[clamp(2.3rem,9.6vw,2.9rem)] font-[640] leading-[1] tracking-[-0.025em] text-ink md:mt-4 md:whitespace-nowrap md:text-[clamp(2.6rem,4.6vw,4.8rem)]" data-reveal style={d(80)}>
+              <h2 id="gb-burger-title" className="display mt-4 text-[clamp(2.4rem,4.6vw,3.8rem)] font-[640] leading-[0.98] tracking-[-0.025em] text-ink md:whitespace-nowrap" data-reveal style={d(80)}>
                 {burger.headline.map((l) => (
                   <span key={l} className="block">
                     {l}
                   </span>
                 ))}
               </h2>
-              <p className="display mt-3 text-[1.3rem] font-[560] text-rust md:text-[1.5rem]" data-reveal style={d(120)}>
+              <p className="display mt-3 text-[1.3rem] font-[560] text-rust md:text-[clamp(1.2rem,1.5vw,1.4rem)]" data-reveal style={d(120)}>
                 {burger.item} <span className="text-walnut/40">·</span> {burger.price}
               </p>
-              <div className="mt-3 space-y-3 text-[1rem] leading-[1.6] text-ink md:max-w-[34rem]" data-reveal style={d(160)}>
+              <div className="mt-4 space-y-4 text-[0.98rem] leading-[1.6] text-ink md:max-w-[34rem]" data-reveal style={d(160)}>
                 {burger.copy.map((c) => (
                   <p key={c}>{c}</p>
                 ))}
               </div>
               {/* one number, set like the stat cards on the People pages */}
               <div className="mt-6 flex items-center gap-4 border-l-2 border-rust/50 pl-4" data-reveal style={d(240)}>
-                <span className="display shrink-0 text-[clamp(2.4rem,4vw,3.2rem)] font-[430] leading-none text-rust">{burger.stat.value}</span>
-                <span className="max-w-[18rem] text-[0.88rem] leading-[1.4] text-ink/90">{burger.stat.label}</span>
+                <span className="display shrink-0 text-[clamp(2.2rem,3.4vw,2.9rem)] font-[430] leading-none text-rust">{burger.stat.value}</span>
+                <span className="max-w-[17rem] text-[0.88rem] leading-[1.4] text-ink/90 md:text-[clamp(0.8rem,0.9vw,0.88rem)]">{burger.stat.label}</span>
               </div>
               <a
                 href={burger.cta.href}
@@ -136,7 +136,7 @@ export default function GivingBack() {
           </div>
 
           {/* the ranchers it supports: centered header like the homepage sections, then a card per rancher */}
-          <div id="the-ranchers" className="relative mx-auto max-w-[var(--container)] scroll-mt-24 px-[var(--gutter)] pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2rem,4vw,3rem)] md:-mt-[clamp(1.5rem,4vw,4rem)] md:pt-0">
+          <div id="the-ranchers" className="relative mx-auto max-w-[var(--container)] scroll-mt-24 px-[var(--gutter)] pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2rem,4vw,3rem)] md:pt-[clamp(0.25rem,1vw,1rem)]">
             {/* prairie grass ornament on a hairline */}
             <div className="flex items-end gap-[clamp(1rem,3vw,2.5rem)]" aria-hidden="true">
               <span className="mb-[0.6rem] h-px flex-1 bg-walnut/25" />
@@ -148,7 +148,7 @@ export default function GivingBack() {
               <p className="eyebrow text-rust" data-reveal>
                 {people.eyebrow}
               </p>
-              <h2 className="display mt-3 text-[clamp(2.4rem,5.6vw,5rem)] font-[640] leading-[1] tracking-[-0.025em] text-ink md:mt-4" data-reveal style={d(80)}>
+              <h2 className="display mt-3 text-[clamp(2.6rem,5.4vw,4.75rem)] font-[640] leading-[1] tracking-[-0.025em] text-ink md:mt-4" data-reveal style={d(80)}>
                 {people.headline}
               </h2>
               <p className="mx-auto mt-4 max-w-[34rem] [text-wrap:balance] text-[1.02rem] leading-[1.6] text-ink/90" data-reveal style={d(160)}>

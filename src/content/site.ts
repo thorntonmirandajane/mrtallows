@@ -508,13 +508,11 @@ export const people: PeopleGroup = {
       name: "Lisa Reneau",
       role: "Co-CEO & Co-Owner",
       image: "/people/lisa.webp",
-      alt: "Portrait of Lisa Reneau coming soon",
+      alt: "Lisa Reneau in a cream cowboy hat and denim jacket on a snowy ranch, mountains behind her",
       note: ["the vision", "and the team"],
       bio: [
-        "As Co-CEO and co-owner of Mr. Tallows, Lisa Reneau brings creative vision, entrepreneurial experience and strategic leadership, drawing on her professional background in ballet and film production. Her career reinforced her appreciation for quality nutrition and its role in health, well‑being and physical performance.",
-        "On her family’s ranch in Montana, Lisa raises livestock and grows her own produce. She also competes in National Reining Horse Association events. Her relationships with local farmers and ranchers have deepened her interest in regenerative agriculture, responsible land stewardship and the origins of our food.",
-        "A strong advocate for buying and eating locally, with a particular emphasis on American‑raised beef, Lisa believes in supporting independent farmers and ranchers, strengthening regional economies and fostering more direct relationships between producers and consumers.",
-        "Through Mr. Tallows, Lisa is focused on building a team that shares her vision of bringing ranch‑to‑table principles to American fast food, combining responsible sourcing, ingredient integrity, exceptional taste and everyday convenience.",
+        "As Co-CEO and co-owner of Mr. Tallows, Lisa Reneau brings creative vision and entrepreneurial leadership. Her background in professional ballet and film production reinforced her understanding that quality nutrition is fundamental to achieving and sustaining peak physical performance.",
+        "Lisa’s deep connection to Montana and its ranching communities has shaped her appreciation for American ranching, local agriculture and the origins of our food. She is also an active competitor in National Reining Horse Association events. As an advocate for locally sourced ingredients and American‑raised beef, Lisa is focused on building a team at Mr. Tallows united by a shared vision of bringing ranch‑to‑table principles to a new generation of American fast food. At the heart of this vision is a commitment to ingredient integrity and bringing exceptional taste and everyday convenience.",
       ],
       journey: {
         eyebrow: "Her focus",

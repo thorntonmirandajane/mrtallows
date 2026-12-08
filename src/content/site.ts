@@ -11,10 +11,16 @@ export const site = {
   url: "https://therealmrtallows.com",
 };
 
-export const nav = [
+/** The People's sub pages: the header dropdown and the switch at the top of each page. */
+export const peoplePages = [
+  { label: "Founders & Owners", href: "/the-people" },
+  { label: "Ranchers & Farmers", href: "/ranchers-and-farmers" },
+];
+
+export const nav: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
   { label: "Menu", href: "#menu" },
   { label: "Our Difference", href: "#difference" },
-  { label: "The People", href: "/the-people" },
+  { label: "The People", href: "/the-people", children: peoplePages },
   { label: "Visit", href: "#visit" },
 ];
 
@@ -192,8 +198,8 @@ export const menu = {
         },
         {
           id: "carnivore",
-          name: "Saladino Style",
-          copy: "No bun. 100% grass fed, grass finished US beef and melted white cheddar, cooked in tallow.",
+          name: "Saladino Ancestral Burger",
+          copy: "No bun. An ancestral blend of 100% grass fed beef with beef heart and liver, topped with melted white cheddar and cooked in tallow.",
           image: "/images/menu/carnivore.webp",
           alt: "Two seared beef patties with melted cheddar and no bun",
           price: "$14",
@@ -351,7 +357,7 @@ export const socials = [
 ];
 
 /** The People page (/the-people). Each entry in `team` renders as a numbered profile, so more people can be added later. */
-type Person = {
+export type Person = {
   id: string;
   name: string;
   /** full name for the big heading only, when it differs from the everyday name */
@@ -379,15 +385,35 @@ type Person = {
   snapshots?: { src: string; alt: string }[];
   /** company logos shown in the card */
   brands?: { name: string; logo: string; width: number; height: number; href: string }[];
+  /** small drawing beside the big stat number */
+  statIcon?: "buffalo";
+  /** an organization they lead or work with, in its own card under the bio with a button to its site */
+  project?: { eyebrow: string; name: string; copy: string; href: string; cta: string };
   /** numbered steps joined by arrows in a card under the bio, like the homepage process row, with a closing line */
   journey?: { eyebrow: string; steps: { title: string; copy: string }[]; tagline: string };
 };
 
-export const people = {
-  eyebrow: "Our Team",
+/** One People sub page: hero copy and photo, the sketch watermark, then the numbered profiles. */
+export type PeopleGroup = {
+  eyebrow: string;
+  headline: string[];
+  intro: string;
+  image: string;
+  imageAlt: string;
+  /** CSS object-position for the hero photo */
+  imagePosition: string;
+  watermark: { src: string; width: number; height: number; opacity: number };
+  team: Person[];
+};
+
+export const people: PeopleGroup = {
+  eyebrow: "Founders & Owners",
   headline: ["The people behind", "Mr. Tallows"],
   intro: "Meet the people bringing real ingredients and thoughtful cooking to American fast food.",
+  image: "/people/kitchen.webp",
   imageAlt: "A patty searing in a cast iron skillet on the stove beside a cutting board of hand cut potatoes and a chef's knife",
+  imagePosition: "30% 50%",
+  watermark: { src: "/people/still-life.webp", width: 1400, height: 700, opacity: 0.5 },
   team: [
     {
       id: "shon",
@@ -491,6 +517,59 @@ export const people = {
         tagline: "A closer connection to our food",
       },
     },
-  ] as Person[],
+  ],
 
+};
+
+export const ranchers: PeopleGroup = {
+  eyebrow: "Ranchers & Farmers",
+  headline: ["The people behind", "Mr. Tallows"],
+  intro: "Meet the ranchers and farmers who share our commitment to healthy land and animals raised with care.",
+  // same hero photo and sketch as the founders page
+  image: "/people/kitchen.webp",
+  imageAlt: "A patty searing in a cast iron skillet on the stove beside a cutting board of hand cut potatoes and a chef's knife",
+  imagePosition: "30% 50%",
+  watermark: { src: "/people/still-life.webp", width: 1400, height: 700, opacity: 0.5 },
+  team: [
+    {
+      id: "virgil",
+      name: "Virgil Two Eagle",
+      title: "Virgil Two Eagle, Sr.",
+      role: "Buffalo Rancher",
+      image: "/people/virgil.webp",
+      alt: "Virgil Two Eagle, Sr. smiling, seated outdoors by a creek in a leather vest and a buffalo print shirt",
+      note: ["caretaker of", "the herd"],
+      bio: [
+        "Virgil Two Eagle, Sr. is a Lakota buffalo rancher on the Pine Ridge Reservation in South Dakota. After his uncle passed away, Virgil took over his uncle’s ranch and has cared for its herd ever since. Today he runs Two Eagle Buffalo Ranch, formerly the Black Feather Buffalo Project. Under the stewardship of Virgil Two Eagle, the herd is 100% grass‑fed and grass‑finished, raised naturally on open pasture in harmony with the land, honoring the traditional way bison have always lived.",
+        "Virgil calls himself a buffalo caretaker. “I take care of them, and they take care of me,” he says. His work centers on the connection between culture, land and identity, and on preserving Lakota traditions for future generations. Young men from the community work alongside him on the ranch.",
+        "A longtime rancher partner of the Tanka Fund, Virgil takes part in its program supporting sustainable land management. His respect for the animal and the land reflects what we believe at Mr. Tallows: good food begins with healthy land and animals raised with care.",
+      ],
+      quote: "“We wouldn’t exist as a nation, as a people, if it wasn’t for the Buffalo Nation. They were our everything.”",
+      stat: { value: "70+", label: "buffalo in his care" },
+      statIcon: "buffalo",
+      facts: [{ value: "3,600", label: "acres on the Pine Ridge Reservation" }],
+    },
+    {
+      id: "lucille",
+      name: "Lucille Contreras",
+      role: "Buffalo Rancher",
+      image: "/people/lucille.webp",
+      alt: "Lucille Contreras in a patterned dress and turquoise necklace, standing in golden prairie grass with a herd of buffalo behind her",
+      note: ["bringing the", "buffalo home"],
+      bio: [
+        "Lucille Contreras is the founder and CEO of the Texas Tribal Buffalo Project, the first Native woman led organization of its kind in Texas. She is Lipan Apache, and her work rematriates land, culture and kinship between the Lipan Apache, Texas Indigenous lineal descendants and the Southern Plains bison.",
+        "Before coming home, Lucille spent years reconnecting with buffalo in Porcupine, South Dakota, learning from Oglala Lakota relatives on the Pine Ridge Reservation. Through the USDA Beginning Farmer and Rancher program, she secured land in her ancestral homeland and had nine buffalo by the end of 2020. Today the herd numbers more than 30 across two ranches in Waelder and Floresville, Texas.",
+        "Her Meat for Mama’s program provides free, protein rich bison meat to support the health of pregnant mothers, and the project donates to food banks across Texas. Her commitment to the land, the buffalo and the people they feed reflects what we believe at Mr. Tallows.",
+      ],
+      quote: "“The only possible way that I could come back home was through the buffalo.”",
+      links: [{ group: "Texas Tribal Buffalo Project", items: [{ label: "Website", href: "https://www.texastribalbuffaloproject.org", handle: "texastribalbuffaloproject.org" }] }],
+      project: {
+        eyebrow: "Her buffalo project",
+        name: "Texas Tribal Buffalo Project",
+        copy: "An Indigenous led effort returning buffalo to Lipan Apache homelands, with a vision of a South Texas where Indigenous peoples lead in land restoration, climate solutions and food sovereignty.",
+        href: "https://www.texastribalbuffaloproject.org",
+        cta: "Visit the project",
+      },
+    },
+  ],
 };

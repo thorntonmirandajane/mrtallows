@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import ContactIcons from "./ContactIcons";
 import SocialIcons from "./SocialIcons";
@@ -13,6 +14,9 @@ export default function Header({ home = true }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
   const lastY = useRef(0);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const path = usePathname();
+  // a top item is current when you are on it or on one of its sub pages
+  const isCurrent = (href: string, children?: { href: string }[]) => !home && (href === path || !!children?.some((c) => c.href === path));
 
   // Hide on a deliberate scroll down, reveal on a deliberate scroll up. Small deltas (trackpads, smooth-scroll
   // easing) only add to a running total, so the header never flickers between states mid-scroll.
@@ -86,10 +90,37 @@ export default function Header({ home = true }: { home?: boolean }) {
         <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
           <ul className="flex items-center gap-[clamp(1.5rem,2.6vw,2.25rem)]">
             {nav.map((item) => (
-              <li key={item.href}>
-                <a href={navHref(item.href, home)} aria-current={item.href === "/the-people" && !home ? "page" : undefined} className="nav-link text-[0.74rem] font-semibold xl:text-[0.8rem] uppercase tracking-[0.16em] text-walnut transition-colors hover:text-forest">
+              <li key={item.href} className={item.children ? "group/sub relative" : undefined}>
+                <a
+                  href={navHref(item.href, home)}
+                  aria-current={isCurrent(item.href, item.children) ? "page" : undefined}
+                  className="nav-link inline-flex items-center gap-1.5 text-[0.74rem] font-semibold xl:text-[0.8rem] uppercase tracking-[0.16em] text-walnut transition-colors hover:text-forest"
+                >
                   {item.label}
+                  {item.children && (
+                    <svg viewBox="0 0 10 6" aria-hidden="true" className="h-[0.35rem] w-[0.6rem] transition-transform duration-500 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M1 1l4 4 4-4" />
+                    </svg>
+                  )}
                 </a>
+                {/* sub pages: open on hover or when keyboard focus is inside */}
+                {item.children && (
+                  <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility] duration-300 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100">
+                    <ul className="min-w-[13.5rem] rounded-xl border border-walnut/15 bg-cream/95 p-2 shadow-[0_14px_34px_-16px_rgba(58,42,32,0.45)] backdrop-blur-sm">
+                      {item.children.map((c) => (
+                        <li key={c.href}>
+                          <a
+                            href={c.href}
+                            aria-current={!home && c.href === path ? "page" : undefined}
+                            className={`block whitespace-nowrap rounded-lg px-4 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 hover:bg-[#e8dccd] hover:text-forest ${!home && c.href === path ? "text-forest" : "text-walnut"}`}
+                          >
+                            {c.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -137,6 +168,21 @@ export default function Header({ home = true }: { home?: boolean }) {
                 >
                   {item.label}
                 </a>
+                {/* sub pages listed under their parent */}
+                {item.children && (
+                  <ul
+                    className="flex flex-wrap gap-x-6 gap-y-1 pb-2 pl-0.5 transition-[transform,opacity] duration-[900ms] ease-[var(--ease-luxe)]"
+                    style={{ transform: open ? "none" : "translateY(60%)", opacity: open ? 1 : 0, transitionDelay: open ? `${160 + i * 70}ms` : "0ms" }}
+                  >
+                    {item.children.map((c) => (
+                      <li key={c.href}>
+                        <a href={c.href} onClick={() => setOpen(false)} aria-current={!home && c.href === path ? "page" : undefined} className={`eyebrow block py-1 text-[0.68rem] ${!home && c.href === path ? "text-forest" : "text-walnut"}`}>
+                          {c.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

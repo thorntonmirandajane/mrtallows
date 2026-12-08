@@ -83,7 +83,7 @@ export default function GivingBack() {
           {/* wider screens: the photo fills the left of the section from the page edge, feathered into the wall */}
           <figure className="absolute inset-y-0 left-[-6%] hidden w-[64%] max-w-[86rem] md:block" data-reveal>
             <div className="absolute inset-0 [mask-composite:intersect] [mask-image:linear-gradient(to_right,#000_64%,transparent_97%),linear-gradient(to_bottom,transparent,#000_12%,#000_80%,transparent)]">
-              <Image src={burger.image} alt={burger.imageAlt} fill sizes="64vw" quality={88} className="object-cover object-[65%_55%]" />
+              <Image src={burger.image} alt={burger.imageAlt} fill sizes="64vw" quality={88} className="object-cover object-[65%_40%]" />
             </div>
             <BurgerNote text={burger.note} className="left-[calc(max(var(--gutter),5vw)+6vw)] top-[7%] w-[clamp(12rem,18vw,15rem)]" />
           </figure>

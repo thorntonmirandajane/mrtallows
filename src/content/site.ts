@@ -540,14 +540,14 @@ export const ranchers: PeopleGroup = {
       alt: "Virgil Two Eagle, Sr. smiling, seated outdoors by a creek in a leather vest and a buffalo print shirt",
       note: ["caretaker of", "the herd"],
       bio: [
-        "Virgil Two Eagle, Sr. is a Lakota buffalo rancher on the Pine Ridge Reservation in South Dakota. After his uncle passed away, Virgil took over his uncle’s ranch and has cared for its herd ever since. Today he runs Two Eagle Buffalo Ranch, formerly the Black Feather Buffalo Project. Under the stewardship of Virgil Two Eagle, the herd is 100% grass‑fed and grass‑finished, raised naturally on open pasture in harmony with the land, honoring the traditional way bison have always lived.",
-        "Virgil calls himself a buffalo caretaker. “I take care of them, and they take care of me,” he says. His work centers on the connection between culture, land and identity, and on preserving Lakota traditions for future generations. Young men from the community work alongside him on the ranch.",
+        "Virgil Two Eagle, Sr. is a Lakota buffalo rancher on the Pine Ridge Indian Reservation in South Dakota. After his uncle passed away, Virgil took over his uncle’s ranch and has cared for its herd ever since. Today he runs Two Eagle Buffalo Ranch, formerly the Black Feather Buffalo Ranch. Under the stewardship of Virgil Two Eagle, the herd is 100% grass‑fed and grass‑finished, raised naturally on open pasture in harmony with the land, honoring the traditional way bison have always lived.",
+        "Virgil calls himself a buffalo caretaker. “I take care of them, and they take care of me,” he says. His work centers on the connection between culture, land and identity, and on preserving Lakota traditions for future generations. Young men and young women from the community work alongside him on the ranch.",
         "A longtime rancher partner of the Tanka Fund, Virgil takes part in its program supporting sustainable land management. His respect for the animal and the land reflects what we believe at Mr. Tallows: good food begins with healthy land and animals raised with care.",
       ],
       quote: "“We wouldn’t exist as a nation, as a people, if it wasn’t for the Buffalo Nation. They were our everything.”",
       stat: { value: "70+", label: "buffalo in his care" },
       statIcon: "buffalo",
-      facts: [{ value: "3,600", label: "acres on the Pine Ridge Reservation" }],
+      facts: [{ value: "3,000", label: "acres on the Pine Ridge Indian Reservation" }],
     },
     {
       id: "lucille",

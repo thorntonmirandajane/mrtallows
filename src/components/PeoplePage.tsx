@@ -214,6 +214,37 @@ export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Pers
               ))}
             </div>
           )}
+          {/* a stitched paper tag, punched at both ends, the full width of the portrait frame: logo, one line about them and a link to their site */}
+          {p.project?.logo && (
+            <div className="relative mt-4 rounded-[10px] border border-walnut/25 bg-[#efe6d8] p-[0.45rem] shadow-[0_12px_26px_-16px_rgba(58,42,32,0.5)]" data-reveal style={d(350)}>
+              {[0, 1].map((side) => (
+                <span key={side} aria-hidden="true" className={`absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border border-walnut/30 bg-[#d6c3ae] shadow-[inset_0_1px_2px_rgba(58,42,32,0.35)] ${side ? "right-[0.85rem] sm:right-[0.95rem]" : "left-[0.85rem] sm:left-[0.95rem]"}`} />
+              ))}
+              <div className="flex items-center gap-2.5 rounded-[7px] border border-dashed border-walnut/35 py-3 pl-7 pr-6 sm:gap-4 sm:px-9">
+                <a href={p.project.href} target="_blank" rel="noopener noreferrer" aria-label={p.project.name} className="shrink-0 transition-opacity hover:opacity-80">
+                  <Image src={p.project.logo.src} alt={`${p.project.name} logo`} width={p.project.logo.width} height={p.project.logo.height} unoptimized className={`w-auto sm:h-[clamp(2.6rem,3.6vw,3.2rem)] ${p.project.logo.width / p.project.logo.height > 2 ? "h-[1.55rem]" : "h-[2.1rem]"}`} />
+                </a>
+                <div className="min-w-0 border-l border-walnut/25 pl-2.5 sm:pl-4">
+                  {p.project.tagline && <p className="text-[0.76rem] leading-[1.4] text-muted sm:text-[0.84rem] sm:leading-[1.45]">{p.project.tagline}</p>}
+                  {/* the link to their site, set like the article links on Ceadda's profile; the arrow stays with the last word if it wraps */}
+                  <a
+                    href={p.project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group mt-1.5 block text-[0.76rem] font-semibold leading-[1.35] text-walnut-deep transition-colors hover:text-rust sm:text-[0.84rem]"
+                  >
+                    {p.project.cta.split(" ").slice(0, -1).join(" ")}{" "}
+                    <span className="whitespace-nowrap">
+                      {p.project.cta.split(" ").slice(-1)}
+                      <svg viewBox="0 0 16 16" aria-hidden="true" className="ml-1.5 inline-block h-3 w-3 align-[-0.05em] text-rust transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 11 11 5M6 5h5v5" />
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
           {/* quote set straight on the page under the portrait */}
           {p.quote && (
             <figure className={`relative mt-[clamp(1.5rem,2.6vw,2rem)] px-1 ${inDialog ? "md:mt-4" : ""}`} data-reveal style={d(260)}>
@@ -237,8 +268,15 @@ export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Pers
           <h2 id={`${idPrefix}${p.id}-name`} className={`display text-[clamp(2.4rem,4.6vw,3.8rem)] font-[640] leading-[0.98] tracking-[-0.025em] text-ink ${inDialog ? "md:text-[clamp(2rem,3vw,2.8rem)]" : ""}`} data-reveal style={d(80)}>
             {p.title ?? p.name}
           </h2>
-          <p className="mt-4 inline-block -rotate-1 bg-blush px-4 py-1.5 text-[0.95rem] italic tracking-[0.02em] text-cream" data-reveal style={d(140)}>
-            {p.role}
+          <p className="mt-4 inline-block -rotate-1 bg-blush px-4 py-1.5 text-[0.95rem] italic tracking-[0.02em] text-cream max-[440px]:px-3 max-[440px]:text-[0.74rem] max-[440px]:tracking-normal" data-reveal style={d(140)}>
+            {p.org && (
+              <span className="whitespace-nowrap">
+                {p.org}
+                <span aria-hidden="true" className="px-1.5 text-cream/70">·</span>
+              </span>
+            )}
+            {p.org && " "}
+            <span className="whitespace-nowrap">{p.role}</span>
           </p>
           <div className={`mt-6 max-w-[40rem] space-y-4 text-[0.98rem] leading-[1.6] text-ink ${inDialog ? "md:mt-4 md:space-y-3 md:text-[0.9rem] md:leading-[1.55]" : ""}`} data-reveal style={d(200)}>
             {p.bio.map((b) => (
@@ -253,8 +291,54 @@ export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Pers
 
           {p.journey && <Journey j={p.journey} />}
 
+          {p.recognition && (
+          <div className={box} aria-label={p.recognitionTitle ?? "Recognition"}>
+            {p.recognitionTitle && <p className="eyebrow mb-5 text-rust">{p.recognitionTitle}</p>}
+            {/* timeline, oldest first: across on desktop, down the left on phones */}
+            <ol className="relative grid gap-6 md:grid-cols-4 md:gap-[clamp(0.6rem,1.4vw,1.1rem)]">
+              <span aria-hidden="true" className="rule-draw absolute bottom-2 left-[6px] top-2 w-px bg-walnut/40 md:bottom-auto md:left-0 md:right-0 md:top-[calc(1.35rem+0.95rem)] md:h-px md:w-auto" />
+              {[...p.recognition].reverse().map((r, i) => (
+                <li key={r.year} data-reveal style={d(200 + i * 150)} className="relative pl-8 md:pl-0">
+                  <p className="display text-[1.35rem] font-[430] leading-none text-rust">{r.year}</p>
+                  <span aria-hidden="true" className="absolute left-0 top-[0.3rem] h-[13px] w-[13px] rounded-full border-2 border-[#d9c9b4] bg-rust shadow-[0_0_0_1px_rgba(154,90,50,0.5)] md:static md:mt-[0.5rem] md:block" />
+                  <p className="display mt-1.5 text-[1.05rem] font-[640] leading-[1.12] text-ink md:mt-3 md:text-[clamp(0.92rem,1.2vw,1.05rem)]">{r.title}</p>
+                  <p className="mt-1 text-[0.8rem] leading-[1.35] text-muted">{r.from}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          )}
+
+          {/* their standard: an engraved drawing from the homepage beside a "never" list, each with a hand drawn no sign */}
+          {p.standard && (
+            <div className={box} data-reveal style={d(300)}>
+              <p className="eyebrow text-rust">{p.standard.eyebrow}</p>
+              <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:gap-[clamp(1.5rem,3vw,2.5rem)]">
+                <figure className="text-center">
+                  {/* pencil sketch lifted from the homepage hero, treated like the buffalo engraving on Virgil's card */}
+                  <Image src={p.standard.picture.src} alt="" width={p.standard.picture.width} height={p.standard.picture.height} sizes="16rem" className="mx-auto h-auto w-[min(16rem,92%)] opacity-[0.7] mix-blend-multiply [filter:contrast(0.9)_sepia(0.2)]" />
+                  <figcaption className="mx-auto mt-2 max-w-[17.5rem] text-[0.7rem] leading-[1.4] text-muted sm:mt-3 sm:text-[0.85rem] sm:leading-[1.45]">{p.standard.picture.caption}</figcaption>
+                </figure>
+                <div className="border-l border-walnut/25 pl-3 sm:pl-[clamp(1.25rem,2.4vw,2rem)]">
+                  <ul className="space-y-2 sm:space-y-3" aria-label="What their animals never get">
+                    {p.standard.nos.map((label, k) => (
+                      <li key={label} className="flex items-center gap-2 sm:gap-3.5">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[1.3rem] w-[1.3rem] shrink-0 overflow-visible text-blush sm:h-[1.85rem] sm:w-[1.85rem]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+                          <circle cx="12" cy="12" r="9.5" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": `${500 + k * 260}ms` } as React.CSSProperties} />
+                          <path d="M5.4 5.4l13.2 13.2" pathLength={1} className="draw-path" style={{ "--len": 1, "--d": `${800 + k * 260}ms` } as React.CSSProperties} />
+                        </svg>
+                        <span className="display whitespace-nowrap text-[0.95rem] leading-[1.1] text-ink sm:text-[clamp(1.15rem,1.7vw,1.4rem)]">{label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              {p.standard.note && <p className="mt-5 border-t border-walnut/20 pt-4 text-[0.82rem] leading-[1.45] text-muted">{p.standard.note}</p>}
+            </div>
+          )}
+
           {/* an organization they lead or work with, with a button out to it */}
-          {p.project && (
+          {p.project && !p.project.logo && (
             <div className={box} data-reveal style={d(300)}>
               <div className="flex flex-col items-start gap-5">
                 <div>
@@ -315,22 +399,6 @@ export function Profile({ p, n = 0, inDialog = false, idPrefix = "" }: { p: Pers
           )}
 
 
-          {p.recognition && (
-          <div className={box} aria-label="Recognition">
-            {/* timeline, oldest first: across on desktop, down the left on phones */}
-            <ol className="relative grid gap-6 md:grid-cols-4 md:gap-[clamp(0.6rem,1.4vw,1.1rem)]">
-              <span aria-hidden="true" className="rule-draw absolute bottom-2 left-[6px] top-2 w-px bg-walnut/40 md:bottom-auto md:left-0 md:right-0 md:top-[calc(1.35rem+0.95rem)] md:h-px md:w-auto" />
-              {[...p.recognition].reverse().map((r, i) => (
-                <li key={r.year} data-reveal style={d(200 + i * 150)} className="relative pl-8 md:pl-0">
-                  <p className="display text-[1.35rem] font-[430] leading-none text-rust">{r.year}</p>
-                  <span aria-hidden="true" className="absolute left-0 top-[0.3rem] h-[13px] w-[13px] rounded-full border-2 border-[#d9c9b4] bg-rust shadow-[0_0_0_1px_rgba(154,90,50,0.5)] md:static md:mt-[0.5rem] md:block" />
-                  <p className="display mt-1.5 text-[1.05rem] font-[640] leading-[1.12] text-ink md:mt-3 md:text-[clamp(0.92rem,1.2vw,1.05rem)]">{r.title}</p>
-                  <p className="mt-1 text-[0.8rem] leading-[1.35] text-muted">{r.from}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-          )}
         </div>
       </div>
     </article>

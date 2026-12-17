@@ -369,6 +369,8 @@ export const socials = [
 export type Person = {
   id: string;
   name: string;
+  /** their farm, ranch or company, shown before the role in the pink tag */
+  org?: string;
   /** full name for the big heading only, when it differs from the everyday name */
   title?: string;
   role: string;
@@ -396,8 +398,12 @@ export type Person = {
   brands?: { name: string; logo: string; width: number; height: number; href: string }[];
   /** small drawing beside the big stat number */
   statIcon?: "buffalo";
+  /** small heading over the timeline card (the timeline reads as awards without one) */
+  recognitionTitle?: string;
+  /** what their animals never get, beside one of the brand's engraved drawings, with a small note under */
+  standard?: { eyebrow: string; picture: { src: string; width: number; height: number; caption: string }; nos: string[]; note?: string };
   /** an organization they lead or work with, in its own card under the bio with a button to its site */
-  project?: { eyebrow: string; name: string; copy: string; href: string; cta: string };
+  project?: { eyebrow: string; name: string; copy: string; href: string; cta: string; logo?: { src: string; width: number; height: number }; tagline?: string };
   /** numbered steps joined by arrows in a card under the bio, like the homepage process row, with a closing line */
   journey?: { eyebrow: string; steps: { title: string; copy: string }[]; tagline: string };
 };
@@ -576,6 +582,64 @@ export const ranchers: PeopleGroup = {
         copy: "An Indigenous led effort returning buffalo to Lipan Apache homelands, with a vision of a South Texas where Indigenous peoples lead in land restoration, climate solutions and food sovereignty.",
         href: "https://www.texastribalbuffaloproject.org",
         cta: "Visit the project",
+      },
+    },
+    {
+      id: "albert",
+      name: "Albert Straus",
+      org: "Straus Family Creamery",
+      role: "Organic Dairy Farmer",
+      image: "/people/albert.webp",
+      alt: "Albert Straus in a navy shirt holding a bottle of Straus organic milk, Jersey cows behind him",
+      note: ["the milk behind", "our shakes"],
+      bio: [
+        "Albert Straus is the founder of Straus Family Creamery in Marshall, California, on the shores of Tomales Bay. His father, Bill, began dairy farming there in 1941 with a small herd of Jersey cows, and his mother, Ellen, helped found the Marin Agricultural Land Trust, the first of its kind in the nation.",
+        "In 1994 Albert converted the family dairy to organic, making it the first certified organic dairy farm west of the Mississippi, and founded the creamery as the first 100% certified organic creamery in the United States. He farms without pesticides, herbicides or chemical fertilizers, powers the farm with a methane digester that turns manure into electricity and made Straus Dairy Farm the first dairy in the country with a carbon farm plan.",
+        "Albert and our co-founder Ceadda stood side by side in the fight to keep family ranching alive at Point Reyes. Today Straus Family Creamery supplies the organic dairy for Mr. Tallows, including the milk in our shakes.",
+      ],
+      recognitionTitle: "Straus milestones",
+      recognition: [
+        { year: "2025", title: "Organic Lifetime Achievement Award", from: "Organic Trade Association" },
+        { year: "2013", title: "First carbon farm plan", from: "of any US dairy farm" },
+        { year: "1994", title: "First organic creamery", from: "100% certified organic, a US first" },
+        { year: "1941", title: "Family dairy begins", from: "Jersey cows on Tomales Bay" },
+      ],
+      project: {
+        eyebrow: "His creamery",
+        name: "Straus Family Creamery",
+        copy: "The first 100% certified organic creamery in the United States, working with family dairy farms in Marin and Sonoma Counties.",
+        href: "https://www.strausfamilycreamery.com",
+        cta: "Visit Straus Family Creamery",
+        logo: { src: "/people/straus-logo.svg", width: 504, height: 205 },
+        tagline: "The first 100% certified organic creamery in the United States.",
+      },
+    },
+    {
+      id: "force-of-nature",
+      name: "Force of Nature",
+      role: "Regenerative Beef Partner",
+      image: "/people/force-of-nature.webp",
+      alt: "Two raw ground beef patties on Force of Nature printed butcher paper on a wooden board",
+      note: ["the beef behind", "our burgers"],
+      bio: [
+        "Force of Nature is a regenerative meat company on a mission to redefine our food system through meat you can trust, deepening the connection between consumers, ranchers, animals and land.",
+        "They partner only with ranchers who take care of their land and animals with integrity, raising animals outdoors with unrestricted access to living pastures. Their Ancestral Blends bring the nutrition of organ meats to everyday ground beef.",
+        "Force of Nature is collaborating with Mr. Tallows on a new line of regenerative American beef for our beef burgers, raised and sourced only in the United States.",
+      ],
+      standard: {
+        eyebrow: "Their standard",
+        picture: { src: "/people/cow-sketch.webp", width: 632, height: 334, caption: "Raised outdoors with unrestricted access to living pastures" },
+        nos: ["Feedlots", "Antibiotics", "Added hormones", "GMOs"],
+        note: "Third party tested free from over 300 harmful chemicals",
+      },
+      project: {
+        eyebrow: "Their beef",
+        name: "Force of Nature",
+        copy: "Grass fed, pasture raised meat from ranchers they know and trust, delivered nationwide and sold at over 5,000 retailers.",
+        href: "https://forceofnature.com/pages/about-us",
+        cta: "Visit Force of Nature",
+        logo: { src: "/people/force-of-nature-logo.svg", width: 487, height: 311 },
+        tagline: "Redefining our food system through meat you can trust.",
       },
     },
   ],

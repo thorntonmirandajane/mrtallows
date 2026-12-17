@@ -4,7 +4,7 @@ import { ranchers } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Ranchers & Farmers",
-  description: "Meet the ranchers and farmers behind Mr. Tallows, including Lakota buffalo rancher Virgil Two Eagle, Sr. and Lucille Contreras, founder of the Texas Tribal Buffalo Project.",
+  description: "Meet the ranchers and farmers behind Mr. Tallows: buffalo ranchers Virgil Two Eagle, Sr. and Lucille Contreras, organic dairy farmer Albert Straus and Force of Nature, the regenerative beef in our burgers.",
 };
 
 export default function RanchersAndFarmers() {

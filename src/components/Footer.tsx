@@ -9,6 +9,11 @@ const icons: Record<string, React.ReactNode> = {
       <circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" />
     </svg>
   ),
+  X: (
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z" />
+    </svg>
+  ),
   TikTok: (
     <svg width="17" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.8 2.3 4.6 5 4.8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />

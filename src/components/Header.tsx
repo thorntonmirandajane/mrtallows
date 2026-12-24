@@ -130,7 +130,7 @@ export default function Header({ home = true }: { home?: boolean }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-3">
-          <SocialIcons className="mr-2 hidden md:flex lg:hidden xl:flex" />
+          <SocialIcons className="mr-2 hidden md:max-lg:flex min-[1380px]:flex" />
           <SocialIcons className="-mr-1 md:hidden" size="h-9 w-9" />
           <a href={order.href} className="btn btn-blush hidden !h-11 sm:inline-flex">
             {order.label}

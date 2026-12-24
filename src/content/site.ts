@@ -362,6 +362,7 @@ export const visit = {
 /** Add handles when the accounts are live; icons without an href render as "coming soon". */
 export const socials = [
   { label: "Instagram", href: "https://www.instagram.com/mr.tallows/" as string | null },
+  { label: "X", href: "https://x.com/mrtallows" as string | null },
   { label: "TikTok", href: null as string | null },
 ];
 
